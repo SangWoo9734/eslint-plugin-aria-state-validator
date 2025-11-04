@@ -1,0 +1,57 @@
+{
+  "name": "eslint-plugin-aria-state-validator",
+  "version": "1.0.0",
+  "description": "Comprehensive ESLint plugin for ARIA accessibility validation: dynamic state binding and static ARIA attributes correctness",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "jest",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "eslint",
+    "eslint-plugin",
+    "eslintplugin",
+    "accessibility",
+    "a11y",
+    "aria",
+    "aria-attributes",
+    "jsx",
+    "react",
+    "state-validation",
+    "dynamic-attributes",
+    "static-validation",
+    "wcag",
+    "linter",
+    "code-quality"
+  ],
+  "author": "comento",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/comento/eslint-plugin-aria-state-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/comento/eslint-plugin-aria-state-validator/issues"
+  },
+  "homepage": "https://github.com/comento/eslint-plugin-aria-state-validator#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@babel/eslint-parser": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react": "^7.37.5",
+    "jest": "^30.2.0"
+  }
+}
