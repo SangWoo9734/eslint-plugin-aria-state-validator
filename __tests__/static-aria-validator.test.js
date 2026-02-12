@@ -79,10 +79,11 @@ ruleTester.run("static-aria-validator", rule, {
       filename: "test.jsx",
       errors: [
         {
-          messageId: "invalidAriaProp",
-          data: { prop: "aria-labell" },
+          messageId: "ariaTypo",
+          data: { prop: "aria-labell", correct: "aria-label" },
         },
       ],
+      output: `<button aria-label="Close">X</button>`,
     },
     {
       code: `<div aria-label="">Empty label</div>`,
@@ -103,6 +104,7 @@ ruleTester.run("static-aria-validator", rule, {
           data: { prop: "aria-hidden", value: "yes" },
         },
       ],
+      output: `<div aria-hidden="true">Content</div>`,
     },
     {
       code: `<div aria-live="loud">Live region</div>`,
@@ -138,6 +140,27 @@ ruleTester.run("static-aria-validator", rule, {
       errors: [
         {
           messageId: "ariaLabelWithLabelledBy",
+        },
+      ],
+      output: `<div  aria-labelledby="id">Conflict</div>`,
+    },
+    {
+      code: `<div role="switch">Toggle</div>`,
+      filename: "test.jsx",
+      errors: [
+        {
+          messageId: "missingRequiredAria",
+          data: { role: "switch", missing: "aria-checked" },
+        },
+      ],
+    },
+    {
+      code: `<img role="img" aria-expanded="true" src="test.png" />`,
+      filename: "test.jsx",
+      errors: [
+        {
+          messageId: "disallowedAriaForRole",
+          data: { prop: "aria-expanded", role: "img" },
         },
       ],
     },
@@ -180,6 +203,7 @@ ruleTester.run("static-aria-validator", rule, {
           data: { prop: "aria-disabled", value: "1" },
         },
       ],
+      output: `<div aria-disabled="true">Disabled</div>`,
     },
   ],
 });

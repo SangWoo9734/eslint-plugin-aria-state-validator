@@ -73,10 +73,12 @@ Validates that ARIA **state** attributes are properly bound to component state a
 ### Rule 2: `static-aria-validator` (Static ARIA Validation)
 
 Validates the **correctness** of ARIA attributes when they are used:
-- Valid ARIA property names (catches typos)
-- Correct values for boolean and enum ARIA attributes
-- No conflicting ARIA attributes
-- No redundant roles on native HTML elements
+- Valid ARIA property names (catches typos with **auto-fix**)
+- Correct values for boolean and enum ARIA attributes (**auto-fix** for "yes"/"no")
+- No conflicting ARIA attributes (**auto-fix** available)
+- No redundant roles on native HTML elements (**auto-fix** available)
+- **Required ARIA attributes** based on roles (e.g., `aria-checked` for `switch`)
+- **Role-attribute compatibility** (e.g., prevents `aria-expanded` on `img`)
 
 **Note:** This plugin validates **how** ARIA attributes are used, not **whether** they should be used. For enforcing the presence of accessibility features, use [eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y).
 
@@ -126,16 +128,25 @@ Validates the **correctness** of ARIA attributes when they are used:
 </div>
 ```
 
+**Supported Patterns for Auto-fix:**
+- `() => setX(!x)`
+- `() => setX(true)`
+- `() => setX(prev => !prev)`
+
 ### 3. Role-Based State Association Validation
 
-**Detects:** Interactive roles with static ARIA states
+**Detects:** Interactive roles with static ARIA states or missing required states.
 
 ```jsx
 // ❌ Error: role="button" with static aria-pressed
 <div role="button" aria-pressed="false">Button</div>
 
+// ❌ Error: role="switch" missing aria-checked
+<div role="switch">Toggle</div>
+
 // ✅ Correct: Dynamic state binding
 <div role="button" aria-pressed={isPressed ? 'true' : 'false'}>Button</div>
+<div role="switch" aria-checked={isChecked ? 'true' : 'false'}>Toggle</div>
 ```
 
 ---
@@ -150,7 +161,7 @@ Validates the **correctness** of ARIA attributes when they are used:
 // ❌ Error: Typo in aria-label
 <button aria-labell="Close">X</button>
 
-// ✅ Correct: Proper spelling
+// ✅ Correct (Auto-fixed): Proper spelling
 <button aria-label="Close">X</button>
 ```
 
@@ -171,7 +182,7 @@ Validates the **correctness** of ARIA attributes when they are used:
 **Detects:** Incorrect boolean-like values
 
 ```jsx
-// ❌ Error: Invalid boolean value
+// ❌ Error: Invalid boolean value (Auto-fix available for "yes"/"no")
 <div aria-hidden="yes">Content</div>
 <div aria-disabled="1">Content</div>
 
@@ -230,12 +241,15 @@ The plugin validates these dynamic ARIA state attributes:
 
 - `aria-expanded` - Toggle buttons, expandable elements
 - `aria-selected` - Tabs, selectable options
-- `aria-checked` - Checkboxes, radio buttons
+- `aria-checked` - Checkboxes, radio buttons, switches
 - `aria-pressed` - Toggle buttons
 - `aria-hidden` - Dynamically shown/hidden elements
 - `aria-disabled` - Dynamically enabled/disabled elements
 - `aria-modal` - Dialogs, modals
 - `aria-current` - Current active item indicators
+- `aria-valuenow`, `aria-valuemin`, `aria-valuemax` - Range widgets (sliders, progress bars)
+- `aria-level` - Hierarchical level
+- `aria-posinset`, `aria-setsize` - Set position and size
 
 ## Supported Interactive Roles
 
@@ -243,7 +257,7 @@ Elements with these roles are expected to have dynamic ARIA states:
 
 - `button`, `tab`, `checkbox`, `radio`, `switch`
 - `menuitem`, `menuitemcheckbox`, `menuitemradio`
-- `option`, `treeitem`
+- `option`, `treeitem`, `slider`, `progressbar`
 - `dialog`, `alertdialog`
 
 ## Examples

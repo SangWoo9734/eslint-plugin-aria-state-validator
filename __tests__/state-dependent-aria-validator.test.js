@@ -59,6 +59,14 @@ ruleTester.run("state-dependent-aria-validator", rule, {
       code: `<button aria-expanded="false">Static Button</button>`,
       filename: "test.jsx",
     },
+    {
+      code: `<div role="slider" aria-valuenow={value}>Slider</div>`,
+      filename: "test.jsx",
+    },
+    {
+      code: `<div role="heading" aria-level={level}>Heading</div>`,
+      filename: "test.jsx",
+    },
   ],
 
   invalid: [
@@ -168,12 +176,44 @@ ruleTester.run("state-dependent-aria-validator", rule, {
       ],
     },
     {
-      code: `<div role="dialog" aria-modal="true">Dialog</div>`,
+      code: `<div onClick={() => setExpanded(true)} aria-expanded="false">Toggle</div>`,
+      filename: "test.jsx",
+      errors: [
+        {
+          messageId: "staticValueWithHandler",
+          data: { ariaAttr: "aria-expanded", handler: "onClick" },
+        },
+      ],
+      output: `<div onClick={() => setExpanded(true)} aria-expanded={expanded ? 'true' : 'false'}>Toggle</div>`,
+    },
+    {
+      code: `<div onClick={() => setOpened(prev => !prev)} aria-expanded="false">Toggle</div>`,
+      filename: "test.jsx",
+      errors: [
+        {
+          messageId: "staticValueWithHandler",
+          data: { ariaAttr: "aria-expanded", handler: "onClick" },
+        },
+      ],
+      output: `<div onClick={() => setOpened(prev => !prev)} aria-expanded={opened ? 'true' : 'false'}>Toggle</div>`,
+    },
+    {
+      code: `<div role="slider" aria-valuenow="50">Slider</div>`,
       filename: "test.jsx",
       errors: [
         {
           messageId: "missingStateBinding",
-          data: { role: "dialog", ariaAttr: "aria-modal" },
+          data: { role: "slider", ariaAttr: "aria-valuenow" },
+        },
+      ],
+    },
+    {
+      code: `<div role="progressbar" aria-valuenow="30">Progress</div>`,
+      filename: "test.jsx",
+      errors: [
+        {
+          messageId: "missingStateBinding",
+          data: { role: "progressbar", ariaAttr: "aria-valuenow" },
         },
       ],
     },

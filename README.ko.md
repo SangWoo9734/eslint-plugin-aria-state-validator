@@ -93,10 +93,12 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 
 사용된 ARIA 속성의 **정확성**을 검증합니다:
 
-- 유효한 ARIA 속성 이름 (오타 감지)
-- Boolean 및 Enum ARIA 속성의 올바른 값
-- 충돌하는 ARIA 속성 감지
-- 네이티브 HTML 요소의 중복 role 감지
+- 유효한 ARIA 속성 이름 (오타 감지 및 **자동 수정**)
+- Boolean 및 Enum ARIA 속성의 올바른 값 (**자동 수정** 지원)
+- 충돌하는 ARIA 속성 감지 (**자동 수정** 지원)
+- 네이티브 HTML 요소의 중복 role 감지 (**자동 수정** 지원)
+- **역할별 필수 ARIA 속성** 검증 (예: `switch` 역할의 `aria-checked` 필수 사용)
+- **역할-속성 호환성** 검증 (예: `img` 역할에 `aria-expanded` 사용 방지)
 
 **참고:** 이 플러그인은 ARIA 속성을 **어떻게** 사용하는지를 검증하며, **사용 여부**를 강제하지는 않습니다. 접근성 기능의 존재를 강제하려면 [eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y)를 사용하세요.
 
@@ -148,16 +150,25 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 </div>
 ```
 
+**자동 수정 지원 패턴:**
+- `() => setX(!x)`
+- `() => setX(true)`
+- `() => setX(prev => !prev)`
+
 ### 3. 역할 기반 상태 연관성 검증
 
-**감지 내용:** 정적 ARIA 상태를 가진 인터랙티브 역할
+**감지 내용:** 인터랙티브 역할(Role)에 정적인 ARIA 상태를 사용하거나 필수 속성이 누락된 경우.
 
 ```jsx
 // ❌ 오류: role="button"인데 aria-pressed가 정적
 <div role="button" aria-pressed="false">버튼</div>
 
+// ❌ 오류: role="switch"에 필수 속성 aria-checked 누락
+<div role="switch">토글</div>
+
 // ✅ 올바름: 동적 상태 바인딩
 <div role="button" aria-pressed={isPressed ? 'true' : 'false'}>버튼</div>
+<div role="switch" aria-checked={isChecked ? 'true' : 'false'}>토글</div>
 ```
 
 ---
@@ -193,7 +204,7 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 **감지 내용:** 잘못된 boolean 형식 값
 
 ```jsx
-// ❌ 오류: 유효하지 않은 boolean 값
+// ❌ 오류: 유효하지 않은 boolean 값 ("yes"/"no"는 자동 수정 지원)
 <div aria-hidden="yes">내용</div>
 <div aria-disabled="1">내용</div>
 
@@ -252,12 +263,15 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 
 - `aria-expanded` - 토글 버튼, 확장 가능한 요소
 - `aria-selected` - 탭, 선택 가능한 옵션
-- `aria-checked` - 체크박스, 라디오 버튼
+- `aria-checked` - 체크박스, 라디오 버튼, 스위치
 - `aria-pressed` - 토글 버튼
 - `aria-hidden` - 동적으로 표시/숨김되는 요소
 - `aria-disabled` - 동적으로 활성화/비활성화되는 요소
 - `aria-modal` - 다이얼로그, 모달
 - `aria-current` - 현재 활성 항목 표시
+- `aria-valuenow`, `aria-valuemin`, `aria-valuemax` - 수치 입력 위젯 (슬라이더, 프로그레스 바 등)
+- `aria-level` - 계층 구조 레벨
+- `aria-posinset`, `aria-setsize` - 세트 내 위치 및 전체 크기
 
 ## 지원하는 인터랙티브 역할
 
@@ -265,7 +279,7 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 
 - `button`, `tab`, `checkbox`, `radio`, `switch`
 - `menuitem`, `menuitemcheckbox`, `menuitemradio`
-- `option`, `treeitem`
+- `option`, `treeitem`, `slider`, `progressbar`
 - `dialog`, `alertdialog`
 
 ## 예제
