@@ -183,8 +183,8 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 // ❌ 오류: role="button"인데 aria-pressed가 정적
 <div role="button" aria-pressed="false">버튼</div>
 
-// ❌ 오류: role="switch"에 필수 속성 aria-checked 누락
-<div role="switch">토글</div>
+// ❌ 오류: 인터랙티브 switch role에서 aria-checked 누락
+<div role="switch" onClick={toggle}>토글</div>
 
 // ✅ 올바름: 동적 상태 바인딩
 <div role="button" aria-pressed={isPressed ? 'true' : 'false'}>버튼</div>

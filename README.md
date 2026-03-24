@@ -159,8 +159,8 @@ Validates the **correctness** of ARIA attributes when they are used:
 // ❌ Error: role="button" with static aria-pressed
 <div role="button" aria-pressed="false">Button</div>
 
-// ❌ Error: role="switch" missing aria-checked
-<div role="switch">Toggle</div>
+// ❌ Error: interactive switch role missing aria-checked
+<div role="switch" onClick={toggle}>Toggle</div>
 
 // ✅ Correct: Dynamic state binding
 <div role="button" aria-pressed={isPressed ? 'true' : 'false'}>Button</div>

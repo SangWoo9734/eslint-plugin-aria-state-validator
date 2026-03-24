@@ -72,6 +72,10 @@ ruleTester.run("state-dependent-aria-validator", rule, {
       filename: "test.jsx",
     },
     {
+      code: `<div role="switch" onClick={toggle} aria-checked={checked ? 'true' : 'false'}>Toggle</div>`,
+      filename: "test.jsx",
+    },
+    {
       code: `<button aria-expanded={isOpen}>Toggle</button>`,
       filename: "test.jsx",
       options: [{ ignorePatterns: ["^\\{isOpen\\}$"] }],
@@ -223,6 +227,16 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "missingStateBinding",
           data: { role: "progressbar", ariaAttr: "aria-valuenow" },
+        },
+      ],
+    },
+    {
+      code: `<div role="switch" onClick={toggle}>Toggle</div>`,
+      filename: "test.jsx",
+      errors: [
+        {
+          messageId: "missingStateBinding",
+          data: { role: "switch", ariaAttr: "aria-checked" },
         },
       ],
     },
