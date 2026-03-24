@@ -325,6 +325,7 @@ Elements with these roles are expected to have dynamic ARIA states:
 
 - **Base:** ESLint plugin (Node.js environment)
 - **Parser:** `@babel/eslint-parser` or TypeScript parser for JSX/TSX AST parsing
+- **ARIA Data Source:** `aria-query` role/property definitions for role-attribute compatibility
 - **Analysis:** Visitor pattern on JSX elements
 
 ### Analysis Logic

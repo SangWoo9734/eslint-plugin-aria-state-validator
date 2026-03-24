@@ -349,6 +349,7 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 
 - **기반:** ESLint 플러그인 (Node.js 환경)
 - **파서:** JSX/TSX AST 파싱을 위한 `@babel/eslint-parser` 또는 TypeScript 파서
+- **ARIA 데이터 소스:** 역할-속성 호환성 검증을 위한 `aria-query` 정의 데이터
 - **분석:** JSX 요소에 대한 Visitor 패턴
 
 ### 분석 로직

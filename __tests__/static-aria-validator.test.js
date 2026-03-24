@@ -75,6 +75,10 @@ ruleTester.run("static-aria-validator", rule, {
       code: `<h2 role="heading" aria-level="2">Title</h2>`,
       filename: "test.jsx",
     },
+    {
+      code: `<div role="switch" aria-checked="true" aria-expanded="false">Toggle</div>`,
+      filename: "test.jsx",
+    },
   ],
 
   invalid: [
@@ -219,6 +223,16 @@ ruleTester.run("static-aria-validator", rule, {
         {
           messageId: "disallowedAriaForRole",
           data: { prop: "aria-expanded", role: "heading" },
+        },
+      ],
+    },
+    {
+      code: `<div role="scrollbar" aria-valuenow="10">Scroll</div>`,
+      filename: "test.jsx",
+      errors: [
+        {
+          messageId: "missingRequiredAria",
+          data: { role: "scrollbar", missing: "aria-controls" },
         },
       ],
     },
