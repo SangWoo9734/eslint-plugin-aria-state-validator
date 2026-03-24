@@ -69,6 +69,25 @@ This plugin provides two complementary rules:
 
 Validates that ARIA **state** attributes are properly bound to component state and update dynamically.
 
+Rule options:
+- `interactiveHandlers` (`string[]`): Override which event props are treated as interactive (default: `onClick`, `onKeyDown`, `onKeyPress`, `onChange`, `onToggle`)
+- `strictBooleanInference` (`boolean`): When `true` (default), only flags identifiers inferred as boolean-like; when `false`, treats any identifier binding as boolean-risk
+- `ignorePatterns` (`string[]`): Regex patterns to skip checks for matching attribute names or value source text
+
+Example:
+
+```javascript
+{
+  rules: {
+    'aria-state-validator/state-dependent-aria-validator': ['warn', {
+      interactiveHandlers: ['onClick', 'onPointerDown'],
+      strictBooleanInference: true,
+      ignorePatterns: ['^aria-current$', '^\\{isOpen\\}$']
+    }]
+  }
+}
+```
+
 ### Rule 2: `static-aria-validator` (Static ARIA Validation)
 
 Validates the **correctness** of ARIA attributes when they are used:

@@ -71,6 +71,11 @@ ruleTester.run("state-dependent-aria-validator", rule, {
       code: `<button aria-expanded={ariaExpanded}>Toggle</button>`,
       filename: "test.jsx",
     },
+    {
+      code: `<button aria-expanded={isOpen}>Toggle</button>`,
+      filename: "test.jsx",
+      options: [{ ignorePatterns: ["^\\{isOpen\\}$"] }],
+    },
   ],
 
   invalid: [
@@ -218,6 +223,29 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "missingStateBinding",
           data: { role: "progressbar", ariaAttr: "aria-valuenow" },
+        },
+      ],
+    },
+    {
+      code: `<button aria-expanded={ariaExpanded}>Toggle</button>`,
+      filename: "test.jsx",
+      options: [{ strictBooleanInference: false }],
+      errors: [
+        {
+          messageId: "booleanBinding",
+          data: { ariaAttr: "aria-expanded" },
+        },
+      ],
+      output: `<button aria-expanded={ariaExpanded ? 'true' : 'false'}>Toggle</button>`,
+    },
+    {
+      code: `<button onPointerDown={toggle} aria-expanded="false">Toggle</button>`,
+      filename: "test.jsx",
+      options: [{ interactiveHandlers: ["onPointerDown"] }],
+      errors: [
+        {
+          messageId: "staticValueWithHandler",
+          data: { ariaAttr: "aria-expanded", handler: "onPointerDown" },
         },
       ],
     },

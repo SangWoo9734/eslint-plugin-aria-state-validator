@@ -87,6 +87,28 @@ extends: ["plugin:aria-state-validator/static-only"]
 
 ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동적으로 업데이트되는지 검증합니다.
 
+규칙 옵션:
+- `interactiveHandlers` (`string[]`): 인터랙티브 핸들러로 간주할 이벤트 prop 목록 재정의 (기본값: `onClick`, `onKeyDown`, `onKeyPress`, `onChange`, `onToggle`)
+- `strictBooleanInference` (`boolean`): `true`(기본값)면 불리언으로 추론되는 식별자만 경고, `false`면 식별자 바인딩 전체를 불리언 위험으로 간주
+- `ignorePatterns` (`string[]`): 속성 이름 또는 값 소스 텍스트와 매칭되는 항목을 검사에서 제외할 정규식 패턴
+
+예시:
+
+```javascript
+{
+  rules: {
+    "aria-state-validator/state-dependent-aria-validator": [
+      "warn",
+      {
+        interactiveHandlers: ["onClick", "onPointerDown"],
+        strictBooleanInference: true,
+        ignorePatterns: ["^aria-current$", "^\\{isOpen\\}$"],
+      },
+    ],
+  },
+}
+```
+
 ### 규칙 2: `static-aria-validator` (정적 ARIA 검증)
 
 사용된 ARIA 속성의 **정확성**을 검증합니다:
