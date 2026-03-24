@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-aria-state-validator",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Comprehensive ESLint plugin for ARIA accessibility validation: dynamic state binding and static ARIA attributes correctness",
   "main": "index.js",
   "files": [
