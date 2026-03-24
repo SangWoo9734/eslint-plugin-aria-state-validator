@@ -41,17 +41,15 @@ npm install --save-dev eslint-plugin-aria-state-validator
 import ariaStateValidator from "eslint-plugin-aria-state-validator";
 
 export default [
-  {
-    plugins: {
-      "aria-state-validator": ariaStateValidator,
-    },
-    rules: {
-      "aria-state-validator/state-dependent-aria-validator": "warn",
-      "aria-state-validator/static-aria-validator": "warn",
-    },
-  },
+  ...ariaStateValidator.configs["flat/recommended"],
 ];
 ```
+
+사용 가능한 Flat preset:
+- `flat/recommended`
+- `flat/strict`
+- `flat/dynamic-only`
+- `flat/static-only`
 
 ### Legacy ESLintRC Config
 
@@ -68,17 +66,17 @@ export default [
 ### 설정 프리셋
 
 ```javascript
-// 권장 설정 (경고)
-...ariaStateValidator.configs.recommended
+// Flat Config용 preset
+...ariaStateValidator.configs["flat/recommended"]
+...ariaStateValidator.configs["flat/strict"]
+...ariaStateValidator.configs["flat/dynamic-only"]
+...ariaStateValidator.configs["flat/static-only"]
 
-// 엄격한 설정 (에러)
-...ariaStateValidator.configs.strict
-
-// 동적 검증만
-...ariaStateValidator.configs['dynamic-only']
-
-// 정적 검증만
-...ariaStateValidator.configs['static-only']
+// Legacy eslintrc용 preset
+extends: ["plugin:aria-state-validator/recommended"]
+extends: ["plugin:aria-state-validator/strict"]
+extends: ["plugin:aria-state-validator/dynamic-only"]
+extends: ["plugin:aria-state-validator/static-only"]
 ```
 
 ## 두 가지 규칙으로 포괄적인 ARIA 검증
@@ -334,8 +332,8 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 ### 분석 로직
 
 1. **JSXElement 순회:** `role` 및 `aria-*` 속성 식별
-2. **스코프 추적:** `context.getScope()`를 사용하여 ARIA 속성에 바인딩된 변수 추적
-3. **상태 추론:** 값이 `useState` 훅이나 props에서 파생되었는지 판단
+2. **패턴 분석:** JSX 표현식에서 불리언 유사 바인딩과 정적 값 패턴 감지
+3. **상태 추론 휴리스틱:** 핸들러/세터 패턴(예: `setX(!x)`)에서 상태 변수 추론
 4. **패턴 검증:** 올바른 문자열 변환 패턴 확인
 
 ## 기대 효과
@@ -360,19 +358,13 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 npm test
 ```
 
-### 빌드
-
-```bash
-npm run build  # 해당되는 경우
-```
-
 ## 기여
 
 기여는 언제나 환영합니다! 이슈나 풀 리퀘스트를 자유롭게 제출해주세요.
 
 ## 라이선스
 
-ISC
+MIT
 
 ## 키워드
 

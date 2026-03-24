@@ -40,16 +40,15 @@ npm install --save-dev eslint-plugin-aria-state-validator
 import ariaStateValidator from 'eslint-plugin-aria-state-validator';
 
 export default [
-  {
-    plugins: {
-      'aria-state-validator': ariaStateValidator
-    },
-    rules: {
-      'aria-state-validator/state-dependent-aria-validator': 'warn'
-    }
-  }
+  ...ariaStateValidator.configs['flat/recommended']
 ];
 ```
+
+Available flat presets:
+- `flat/recommended`
+- `flat/strict`
+- `flat/dynamic-only`
+- `flat/static-only`
 
 ### Legacy ESLintRC Config
 
@@ -312,8 +311,8 @@ Elements with these roles are expected to have dynamic ARIA states:
 ### Analysis Logic
 
 1. **JSXElement Traversal:** Identifies `role` and `aria-*` attributes
-2. **Scope Tracking:** Uses `context.getScope()` to trace variables bound to ARIA attributes
-3. **State Inference:** Determines if values derive from `useState` hooks or props
+2. **Pattern Analysis:** Detects boolean-like bindings and static-value patterns in JSX expressions
+3. **State Inference Heuristics:** Infers likely state variables from handler/setter patterns (e.g., `setX(!x)`)
 4. **Pattern Validation:** Checks for proper string conversion patterns
 
 ## Expected Benefits
@@ -338,19 +337,13 @@ Enforce consistent dynamic ARIA usage patterns across projects
 npm test
 ```
 
-### Building
-
-```bash
-npm run build  # If applicable
-```
-
 ## Contributing
 
 Contributions welcome! Please feel free to submit issues or pull requests.
 
 ## License
 
-ISC
+MIT
 
 ## Keywords
 

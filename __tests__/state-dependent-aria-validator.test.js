@@ -67,6 +67,10 @@ ruleTester.run("state-dependent-aria-validator", rule, {
       code: `<div role="heading" aria-level={level}>Heading</div>`,
       filename: "test.jsx",
     },
+    {
+      code: `<button aria-expanded={ariaExpanded}>Toggle</button>`,
+      filename: "test.jsx",
+    },
   ],
 
   invalid: [
@@ -219,5 +223,3 @@ ruleTester.run("state-dependent-aria-validator", rule, {
     },
   ],
 });
-
-console.log("All tests passed!");

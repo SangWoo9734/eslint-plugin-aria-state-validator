@@ -71,6 +71,10 @@ ruleTester.run("static-aria-validator", rule, {
       code: `<div aria-label={dynamicLabel}>Dynamic</div>`,
       filename: "test.jsx",
     },
+    {
+      code: `<h2 role="heading" aria-level="2">Title</h2>`,
+      filename: "test.jsx",
+    },
   ],
 
   invalid: [
@@ -173,6 +177,7 @@ ruleTester.run("static-aria-validator", rule, {
           data: { role: "button", element: "button" },
         },
       ],
+      output: `<button>Redundant</button>`,
     },
     {
       code: `<nav role="navigation">Redundant nav</nav>`,
@@ -183,6 +188,7 @@ ruleTester.run("static-aria-validator", rule, {
           data: { role: "navigation", element: "nav" },
         },
       ],
+      output: `<nav>Redundant nav</nav>`,
     },
     {
       code: `<a href="#" role="link">Redundant link</a>`,
@@ -193,6 +199,7 @@ ruleTester.run("static-aria-validator", rule, {
           data: { role: "link", element: "a" },
         },
       ],
+      output: `<a href="#">Redundant link</a>`,
     },
     {
       code: `<div aria-disabled="1">Disabled</div>`,
@@ -205,7 +212,15 @@ ruleTester.run("static-aria-validator", rule, {
       ],
       output: `<div aria-disabled="true">Disabled</div>`,
     },
+    {
+      code: `<h2 role="heading" aria-level="2" aria-expanded="true">Title</h2>`,
+      filename: "test.jsx",
+      errors: [
+        {
+          messageId: "disallowedAriaForRole",
+          data: { prop: "aria-expanded", role: "heading" },
+        },
+      ],
+    },
   ],
 });
-
-console.log("All static ARIA tests passed!");
