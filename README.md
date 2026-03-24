@@ -114,7 +114,7 @@ Validates the **correctness** of ARIA attributes when they are used:
 <button aria-expanded={isOpen ? 'true' : 'false'}>Toggle</button>
 ```
 
-**Auto-fix Available:** `eslint --fix` will automatically convert to proper string format
+**Suggestion Available:** The rule provides a safe suggestion to convert bindings to string format (`'true'/'false'`).
 
 ### 2. Static Value + Interactive Handler Detection
 
@@ -132,21 +132,21 @@ Validates the **correctness** of ARIA attributes when they are used:
 </button>
 ```
 
-**Smart Auto-fix:** When the handler contains state variable references (e.g., `() => setExpanded(!expanded)`), the plugin automatically extracts the variable name and binds it to the ARIA attribute:
+**Smart Suggestion:** When the handler contains state variable references (e.g., `() => setExpanded(!expanded)`), the plugin can suggest binding the inferred variable to the ARIA attribute:
 
 ```jsx
-// ❌ Before auto-fix
+// ❌ Before suggestion
 <div onClick={() => setExpanded(!expanded)} aria-expanded="false">
   Click to expand
 </div>
 
-// ✅ After auto-fix (automatically detects 'expanded' variable)
+// ✅ Suggested fix (automatically detects 'expanded' variable)
 <div onClick={() => setExpanded(!expanded)} aria-expanded={expanded ? 'true' : 'false'}>
   Click to expand
 </div>
 ```
 
-**Supported Patterns for Auto-fix:**
+**Supported Patterns for Suggestions:**
 - `() => setX(!x)`
 - `() => setX(true)`
 - `() => setX(prev => !prev)`
@@ -343,7 +343,7 @@ Catch dynamic ARIA errors at build/CI phase instead of runtime
 
 ### 2. Developer Productivity
 
-Auto-fix repetitive ARIA state binding errors with `eslint --fix`
+Apply targeted suggestions for repetitive ARIA state binding errors
 
 ### 3. Standardization
 

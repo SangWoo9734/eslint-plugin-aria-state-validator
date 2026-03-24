@@ -41,13 +41,23 @@ tsRuleTester.run("state-dependent-aria-validator (tsx)", stateRule, {
           return <button aria-expanded={open}>Toggle</button>;
         }
       `,
-      errors: [{ messageId: "booleanBinding", data: { ariaAttr: "aria-expanded" } }],
-      output: `
+      errors: [
+        {
+          messageId: "booleanBinding",
+          data: { ariaAttr: "aria-expanded" },
+          suggestions: [
+            {
+              messageId: "suggestStringConversion",
+              output: `
         type Props = { open: boolean };
         export function DialogToggle({ open }: Props) {
           return <button aria-expanded={open ? 'true' : 'false'}>Toggle</button>;
         }
       `,
+            },
+          ],
+        },
+      ],
     },
   ],
 });

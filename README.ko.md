@@ -138,7 +138,7 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 <button aria-expanded={isOpen ? 'true' : 'false'}>토글</button>
 ```
 
-**자동 수정 가능:** `eslint --fix`가 자동으로 올바른 문자열 형식으로 변환합니다
+**제안 제공:** 규칙이 문자열 형식(`'true'/'false'`)으로 바꾸는 안전한 제안을 제공합니다.
 
 ### 2. 정적 값 + 인터랙티브 핸들러 감지
 
@@ -156,21 +156,21 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 </button>
 ```
 
-**스마트 자동 수정:** 핸들러에 상태 변수 참조가 있으면 (예: `() => setExpanded(!expanded)`), 플러그인이 자동으로 변수 이름을 추출하여 ARIA 속성에 바인딩합니다:
+**스마트 제안:** 핸들러에 상태 변수 참조가 있으면 (예: `() => setExpanded(!expanded)`), 플러그인이 변수 이름을 추출해 ARIA 속성 바인딩 제안을 제공합니다:
 
 ```jsx
-// ❌ 자동 수정 전
+// ❌ 제안 전
 <div onClick={() => setExpanded(!expanded)} aria-expanded="false">
   클릭하여 확장
 </div>
 
-// ✅ 자동 수정 후 (자동으로 'expanded' 변수 감지)
+// ✅ 제안 적용 후 (자동으로 'expanded' 변수 감지)
 <div onClick={() => setExpanded(!expanded)} aria-expanded={expanded ? 'true' : 'false'}>
   클릭하여 확장
 </div>
 ```
 
-**자동 수정 지원 패턴:**
+**제안 지원 패턴:**
 - `() => setX(!x)`
 - `() => setX(true)`
 - `() => setX(prev => !prev)`
@@ -367,7 +367,7 @@ ARIA **상태** 속성이 컴포넌트 상태와 올바르게 연결되어 동�
 
 ### 2. 개발자 생산성
 
-`eslint --fix`로 반복적인 ARIA 상태 바인딩 오류를 자동 수정
+반복적인 ARIA 상태 바인딩 오류에 대해 타겟 제안 제공
 
 ### 3. 표준화
 

@@ -90,9 +90,14 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "booleanBinding",
           data: { ariaAttr: "aria-expanded" },
+          suggestions: [
+            {
+              messageId: "suggestStringConversion",
+              output: `<button aria-expanded={isOpen ? 'true' : 'false'}>Toggle</button>`,
+            },
+          ],
         },
       ],
-      output: `<button aria-expanded={isOpen ? 'true' : 'false'}>Toggle</button>`,
     },
     {
       code: `<div role="tab" aria-selected={selected}>Tab</div>`,
@@ -101,9 +106,14 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "booleanBinding",
           data: { ariaAttr: "aria-selected" },
+          suggestions: [
+            {
+              messageId: "suggestStringConversion",
+              output: `<div role="tab" aria-selected={selected ? 'true' : 'false'}>Tab</div>`,
+            },
+          ],
         },
       ],
-      output: `<div role="tab" aria-selected={selected ? 'true' : 'false'}>Tab</div>`,
     },
     {
       code: `<button aria-pressed={!isPressed}>Toggle</button>`,
@@ -112,9 +122,14 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "booleanBinding",
           data: { ariaAttr: "aria-pressed" },
+          suggestions: [
+            {
+              messageId: "suggestStringConversion",
+              output: `<button aria-pressed={isPressed ? 'false' : 'true'}>Toggle</button>`,
+            },
+          ],
         },
       ],
-      output: `<button aria-pressed={isPressed ? 'false' : 'true'}>Toggle</button>`,
     },
     {
       code: `<button aria-expanded={foo && bar}>Toggle</button>`,
@@ -123,9 +138,14 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "booleanBinding",
           data: { ariaAttr: "aria-expanded" },
+          suggestions: [
+            {
+              messageId: "suggestStringConversion",
+              output: `<button aria-expanded={foo && bar ? 'true' : 'false'}>Toggle</button>`,
+            },
+          ],
         },
       ],
-      output: `<button aria-expanded={foo && bar ? 'true' : 'false'}>Toggle</button>`,
     },
     {
       code: `<button onClick={handleClick} aria-expanded="false">Toggle</button>`,
@@ -144,9 +164,14 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "staticValueWithHandler",
           data: { ariaAttr: "aria-expanded", handler: "onClick" },
+          suggestions: [
+            {
+              messageId: "suggestStateBinding",
+              output: `<div onClick={() => setExpanded(!expanded)} aria-expanded={expanded ? 'true' : 'false'}>Toggle</div>`,
+            },
+          ],
         },
       ],
-      output: `<div onClick={() => setExpanded(!expanded)} aria-expanded={expanded ? 'true' : 'false'}>Toggle</div>`,
     },
     {
       code: `<button onClick={toggle} onKeyDown={handleKey} aria-pressed="true">Toggle</button>`,
@@ -195,9 +220,14 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "staticValueWithHandler",
           data: { ariaAttr: "aria-expanded", handler: "onClick" },
+          suggestions: [
+            {
+              messageId: "suggestStateBinding",
+              output: `<div onClick={() => setExpanded(true)} aria-expanded={expanded ? 'true' : 'false'}>Toggle</div>`,
+            },
+          ],
         },
       ],
-      output: `<div onClick={() => setExpanded(true)} aria-expanded={expanded ? 'true' : 'false'}>Toggle</div>`,
     },
     {
       code: `<div onClick={() => setOpened(prev => !prev)} aria-expanded="false">Toggle</div>`,
@@ -206,9 +236,14 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "staticValueWithHandler",
           data: { ariaAttr: "aria-expanded", handler: "onClick" },
+          suggestions: [
+            {
+              messageId: "suggestStateBinding",
+              output: `<div onClick={() => setOpened(prev => !prev)} aria-expanded={opened ? 'true' : 'false'}>Toggle</div>`,
+            },
+          ],
         },
       ],
-      output: `<div onClick={() => setOpened(prev => !prev)} aria-expanded={opened ? 'true' : 'false'}>Toggle</div>`,
     },
     {
       code: `<div role="slider" aria-valuenow="50">Slider</div>`,
@@ -248,9 +283,14 @@ ruleTester.run("state-dependent-aria-validator", rule, {
         {
           messageId: "booleanBinding",
           data: { ariaAttr: "aria-expanded" },
+          suggestions: [
+            {
+              messageId: "suggestStringConversion",
+              output: `<button aria-expanded={ariaExpanded ? 'true' : 'false'}>Toggle</button>`,
+            },
+          ],
         },
       ],
-      output: `<button aria-expanded={ariaExpanded ? 'true' : 'false'}>Toggle</button>`,
     },
     {
       code: `<button onPointerDown={toggle} aria-expanded="false">Toggle</button>`,
